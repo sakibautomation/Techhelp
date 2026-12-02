@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico?v=20261107-1"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261107-1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1019">
-<title>Printer Connection Lab — Compare Local IPv4 Addresses | Printer Resolve</title>
-<meta name="description" content="Use a free local-only IPv4 tool to compare a Windows computer and printer address using your PC's subnet prefix. Understand the result and what to check next.">
+<title>Network Printer Troubleshooting: IP, Subnet &amp; Windows Port Checks | Printer Resolve</title>
+<meta name="description" content="Diagnose network printer problems with a private IPv4 subnet calculator, Windows port checks, reproducible examples and a printable troubleshooting worksheet.">
 <link rel="canonical" href="https://printerresolve.com/tools/connection-path">
 <link rel="stylesheet" href="/assets/experience.css">
 <style>
@@ -39,7 +39,7 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P<span>R</span></span>Printer<span class="brand-light">Resolve</span></a><nav class="nav-links" style="display:flex;gap:20px"><a href="/">Home</a><a href="/printer-problem-checker">Problem checker</a><a href="/about">About</a></nav></div></header>
 <main id="main">
-<section class="lab-head"><img class="nx-lab-art" width="720" height="520" src="/assets/scene-wifi.svg" alt="Original three-dimensional wireless router illustration"><div class="shell"><p class="section-kicker">Free interactive tool · No sign-in</p><h1>Printer Connection Lab.</h1><p>Compare your computer's and printer's IPv4 addresses to see whether they fall in the same network range based on your computer's prefix length.</p><p class="lab-note">This is an educational calculation, not a live network scan. Your addresses never leave this page. It does not guarantee that a printer is reachable or that a print job will succeed.</p></div></section>
+<section class="lab-head"><img class="nx-lab-art" width="720" height="520" src="/assets/scene-wifi.svg" alt="Original three-dimensional wireless router illustration"><div class="shell"><p class="section-kicker">Free interactive tool · No sign-in</p><h1>Network printer troubleshooting lab.</h1><p>Compare your computer's and printer's IPv4 addresses to see whether they fall in the same network range based on your computer's prefix length.</p><p class="lab-note">This is an educational calculation, not a live network scan. Your addresses never leave this page. It does not guarantee that a printer is reachable or that a print job will succeed.</p></div></section>
 <section class="lab-content"><div class="shell"><div class="lab-grid">
 <div class="lab-card"><h2>Compare two addresses</h2><p>Find the computer's local IPv4 address in Windows Settings or by running <span class="code-inline">ipconfig</span>. Find the printer's address on its settings screen or network status report. Use the address of the active Wi-Fi or Ethernet adapter. The gateway field names the router.</p>
 <form id="lab-form" novalidate>
@@ -79,7 +79,7 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <p class="lab-help">Use the prefix shown by Windows or your network configuration. Don't assume /24 merely because it is common.</p>
 <button class="button" type="submit">Compare addresses <span aria-hidden="true">→</span></button>
 </form>
-<div id="lab-result" class="lab-result" aria-live="polite" role="status" hidden><strong id="lab-title"></strong><p id="lab-message"></p><p id="lab-networks" class="address-output"></p></div>
+<div id="lab-result" class="lab-result" aria-live="polite" role="status" hidden><strong id="lab-title"></strong><p id="lab-message"></p><p id="lab-networks" class="address-output"></p><button type="button" id="lab-export" class="button" hidden>Download diagnostic worksheet (no device IPs)</button></div>
 <div class="sample"><button type="button" id="same-sample">Try same-network example</button><button type="button" id="different-sample">Try different-network example</button></div>
 </div>
 <aside class="lab-card"><h2>What this test tells you</h2><ul class="info-list">
@@ -97,6 +97,22 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <p>A PC and a separate printer should have different IPv4 addresses on the same link. If the two entries match, first check you copied the printer’s IPv4 address, rather than its gateway or the PC’s entry twice. Two current device records with the same address warrant checking for an address conflict.</p>
 <p>On a managed network, give the administrator the device names and time observed. <a href="https://www.rfc-editor.org/rfc/rfc5227">How IPv4 address conflict detection works</a>.</p></article>
 </div>
+<div class="lab-card" style="margin-top:28px" id="windows-port-workflow"><h2>Find where the network print path fails</h2>
+<p>Work through this sequence on a Windows PC you are authorized to troubleshoot. Keep the same small test document and change one setting at a time. The commands below only read configuration or test a connection; they do not reinstall anything.</p>
+<ol class="info-list">
+<li><strong>Check the printer itself.</strong> Print its built-in status or configuration page if the model offers one. A failure here points toward the printer rather than Windows. Write down the exact error; do not reset the device.</li>
+<li><strong>Identify the active Windows interface.</strong> In PowerShell, run <code>Get-NetIPConfiguration</code>. Match the connected Wi-Fi or Ethernet interface to the one you actually use. Run <code>Get-NetIPAddress -AddressFamily IPv4</code> to see its prefix length. Compare that address and the printer's current address in the calculator above.</li>
+<li><strong>Map the selected queue to its configured destination.</strong> Run <code>Get-Printer | Select-Object Name, PortName, DriverName</code>, then <code>Get-PrinterPort | Select-Object Name, PrinterHostAddress, PortNumber</code>. Match the queue's PortName with the port's Name. If the selected manual IP port points at a different address than the printer's current report, confirm the intended device before asking the administrator to correct the port. WSD or other discovery-based ports may not show a simple IP destination.</li>
+<li><strong>Test the actual protocol only if known.</strong> If the printer documentation and configured port confirm RAW TCP 9100, use <code>Test-NetConnection -ComputerName 192.168.1.88 -Port 9100</code>, substituting the verified printer address. For a different protocol, use its documented endpoint rather than blindly testing 9100. A successful TCP connection shows that an endpoint accepts TCP; it does not establish printer health or successful print delivery.</li>
+</ol>
+<h3>Interpret the combination, not just one result</h3>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px"><caption style="text-align:left;padding:8px 0">Illustrative decision matrix; not measurements from a physical printer.</caption><thead><tr><th scope="col" style="padding:8px;text-align:left;border-bottom:1px solid #cbd5e1">Observed pattern</th><th scope="col" style="padding:8px;text-align:left;border-bottom:1px solid #cbd5e1">Next useful check</th></tr></thead><tbody>
+<tr><td style="padding:8px;border-bottom:1px solid #cbd5e1">Same range; known print port unreachable from multiple authorized PCs</td><td style="padding:8px;border-bottom:1px solid #cbd5e1">Check printer sleep/status, access rules and whether the print service is enabled. Do not disable security or forward ports to the internet.</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #cbd5e1">Different ranges; known print port reachable</td><td style="padding:8px;border-bottom:1px solid #cbd5e1">Routing is possible. Inspect the intended Windows queue and driver; moving the printer to the PC's subnet is not automatically necessary.</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid #cbd5e1">Correct manual IP port; connection succeeds; another PC prints</td><td style="padding:8px;border-bottom:1px solid #cbd5e1">Focus on the affected PC's queue, application and driver. Avoid restarting the shared printer first.</td></tr>
+<tr><td style="padding:8px">Saved manual IP differs from current device report</td><td style="padding:8px">Verify the selected queue and device identity; investigate an outdated destination. Do not assume that two different addresses refer to the same printer.</td></tr></tbody></table></div>
+<p>Official command references: <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipconfiguration">Get-NetIPConfiguration</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipaddress">Get-NetIPAddress</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer">Get-Printer</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printerport">Get-PrinterPort</a>, <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection">Test-NetConnection</a>.</p>
+<p>For a queue that accepts a job but never completes, follow the <a href="/printer-print-queue-stuck-windows-11">stuck print queue guide</a>. Use the <a href="/tools/print-path-lab">print path evidence lab</a> to compare the printer's internal page with another device's result.</p></div>
 <div class="lab-card" style="margin-top:28px"><h2>What to do after comparing</h2><ol class="info-list"><li>Confirm that the printer is powered on and has a valid address on its network status page.</li><li>Check the Windows printer entry at <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>.</li><li>Compare the printer's current address with any manually configured TCP/IP port. Menu names vary by version and model.</li><li>On a trusted local network, a Windows <span class="code-inline">ping</span> test may provide a clue, but no reply can mean ICMP is blocked — it does not automatically prove the printer is offline.</li><li>Try one small test page after the lowest-risk corrective step.</li></ol><p>For step-by-step symptom checks, visit the <a href="/printer-problem-checker" style="color:#255e9b;text-decoration:underline">free printer problem checker</a>. For official model-specific instructions, consult the manufacturer's support website.</p></div>
 </div></section>
 </main><footer class="site-footer"><div class="shell footer-main"><div><a class="brand" href="/">PrinterResolve</a><p>Free independent educational troubleshooting resources.</p></div><nav aria-label="Footer navigation"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></nav></div><div class="shell footer-bottom"><span>© 2026 Printer Resolve</span><span>Not a printer manufacturer or official support service.</span></div></footer>
@@ -122,6 +138,7 @@ function isLinkLocal(octets){
 function show(title,message,networks,type){
  out.hidden=false;
  out.dataset.type=type;
+ document.getElementById("lab-export").hidden=type==="error";
  document.getElementById("lab-title").textContent=title;
  document.getElementById("lab-message").textContent=message;
  document.getElementById("lab-networks").textContent=networks;
@@ -163,6 +180,13 @@ form.addEventListener("submit",event=>{
  }else{
   show("Different calculated network ranges","Routing may connect these ranges. At home, check guest Wi-Fi or a second router. On a managed network, confirm the permitted path before changing the printer.",ranges,"different");
  }
+});
+document.getElementById("lab-export").addEventListener("click",()=>{
+ const title=document.getElementById("lab-title").textContent;
+ const message=document.getElementById("lab-message").textContent;
+ const report=["Printer Resolve — network printer troubleshooting worksheet","Calculation result: "+title,"Interpretation: "+message,"","No device addresses included. Complete locally; remove sensitive details before sharing.","Printer model: __________________","Connection type: __________________","Built-in printer page result: __________________","Other authorized device can print? __________________","Selected Windows queue and destination match printer report? __________________","Documented protocol / TCP test result (if applicable): __________________","One change made: __________________","Same test page result before / after: __________________","Unresolved observation / next action: __________________","","A subnet calculation does not test live reachability or repair a printer.","Guide: https://printerresolve.com/tools/connection-path"].join("\n");
+ const url=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="printer-network-worksheet.txt";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 document.getElementById("same-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.1.88"));document.getElementById("different-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.2.88"));function sample(pc,printer){document.getElementById("computer-ip").value=pc;document.getElementById("printer-ip").value=printer;document.getElementById("prefix").value="24";form.requestSubmit()}
 })();
