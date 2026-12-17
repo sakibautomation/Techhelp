@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-13",
+  "generated": "2026-12-09",
   "note": "Only real canonical PrinterResolve routes; no invented printer model pages.",
   "entries": [
     {
@@ -18,10 +18,10 @@
     },
     {
       "path": "/tools/connection-path",
-      "title": "Connection Path Lab — Compare Local IP Addresses",
-      "description": "Check whether two IP addresses share a calculated network range",
+      "title": "Network Printer Troubleshooting — IP and Port Checks",
+      "description": "Compare IP ranges, inspect Windows ports and reproduce a local TCP experiment",
       "category": "tool",
-      "keywords": " connection path lab — compare local ip addresses"
+      "keywords": "network printer troubleshooting connection path lab compare local IP addresses subnet mask TCP port 9100 printer reachable not printing"
     },
     {
       "path": "/tools/print-path-lab",
