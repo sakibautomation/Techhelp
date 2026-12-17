@@ -13,7 +13,7 @@ const expected=[
  ["/windows-pc-slow-errors","diagnostic-card"],
  ["/windows-pc-slow-errors","pr-mobile-contrast-critical"],
  ["/windows-pc-slow-errors","20261106-contrast-4"],
- ["/tools/connection-path","Printer Connection Lab"],
+ ["/tools/connection-path","<h1>Network printer troubleshooting lab.</h1>"],
  ["/tools/page-fit",'id="reference-sheets"'],
  ["/tools/connection-path","The two addresses are identical"],
  ["/printer-printing-cut-off-pages",'id="print-scale-test"'],
