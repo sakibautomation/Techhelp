@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico?v=20261107-1"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261107-1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1019">
-<title>Network Printer Troubleshooting: IP &amp; Port Checks</title>
+<title>Network Printer Troubleshooting: Subnet &amp; Port Checks</title>
 <meta name="description" content="Diagnose network printer problems with a private IPv4 subnet calculator, Windows port checks, reproducible examples and a printable troubleshooting worksheet.">
 <link rel="canonical" href="https://printerresolve.com/tools/connection-path">
 <link rel="stylesheet" href="/assets/experience.css">
@@ -39,13 +39,13 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P<span>R</span></span>Printer<span class="brand-light">Resolve</span></a><nav class="nav-links" style="display:flex;gap:20px"><a href="/">Home</a><a href="/printer-problem-checker">Problem checker</a><a href="/about">About</a></nav></div></header>
 <main id="main">
-<section class="lab-head"><img class="nx-lab-art" width="720" height="520" src="/assets/scene-wifi.svg" alt="Original three-dimensional wireless router illustration"><div class="shell"><p class="section-kicker">Free interactive tool · No sign-in</p><h1>Network printer troubleshooting lab.</h1><p>Compare your computer's and printer's IPv4 addresses to see whether they fall in the same network range based on your computer's prefix length.</p><p class="lab-note">This is an educational calculation, not a live network scan. Your addresses never leave this page. It does not guarantee that a printer is reachable or that a print job will succeed.</p></div></section>
+<section class="lab-head"><img class="nx-lab-art" width="720" height="520" src="/assets/scene-wifi.svg" alt="Original three-dimensional wireless router illustration"><div class="shell"><p class="section-kicker">Free interactive tool · No sign-in</p><h1>Network printer troubleshooting lab.</h1><p>Compare your computer's and printer's IPv4 addresses to see whether they fall in the same network range based on your computer's prefix length. If you know the printer's own prefix, compare both directions to identify a possible subnet-mask mismatch.</p><p class="lab-note">This is an educational calculation, not a live network scan. Your addresses never leave this page. It does not guarantee that a printer is reachable or that a print job will succeed.</p></div></section>
 <section class="lab-content"><div class="shell"><div class="lab-grid">
 <div class="lab-card"><h2>Compare two addresses</h2><p>Find the computer's local IPv4 address in Windows Settings or by running <span class="code-inline">ipconfig</span>. Find the printer's address on its settings screen or network status report. Use the address of the active Wi-Fi or Ethernet adapter. The gateway field names the router.</p>
 <form id="lab-form" novalidate>
-<label for="computer-ip">Computer IPv4 address</label><input id="computer-ip" name="computer-ip" inputmode="decimal" autocomplete="off" placeholder="Example: 192.168.1.24" required aria-describedby="pc-help"><p id="pc-help" class="lab-help">Example only — enter your own private/local address.</p>
-<label for="printer-ip">Printer IPv4 address</label><input id="printer-ip" name="printer-ip" inputmode="decimal" autocomplete="off" placeholder="Example: 192.168.1.88" required>
-<label for="prefix">Computer's IPv4 prefix length</label><select id="prefix" name="prefix" required><option value="">Select your prefix…</option><option value="24">/24 — 255.255.255.0 (common home network)</option><optgroup label="Other subnet masks"><option value="1">/1 — 128.0.0.0</option>
+<label for="computer-ip">Computer IPv4 address</label><input id="computer-ip" inputmode="decimal" autocomplete="off" placeholder="Example: 192.168.1.24" required aria-describedby="pc-help"><p id="pc-help" class="lab-help">Example only — enter your own private/local address.</p>
+<label for="printer-ip">Printer IPv4 address</label><input id="printer-ip" inputmode="decimal" autocomplete="off" placeholder="Example: 192.168.1.88" required>
+<label for="prefix">Computer's IPv4 prefix length</label><select id="prefix" required><option value="">Select your prefix…</option><option value="24">/24 — 255.255.255.0 (common home network)</option><optgroup label="Other subnet masks"><option value="1">/1 — 128.0.0.0</option>
 <option value="2">/2 — 192.0.0.0</option>
 <option value="3">/3 — 224.0.0.0</option>
 <option value="4">/4 — 240.0.0.0</option>
@@ -77,15 +77,45 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <option value="31">/31 — 255.255.255.254</option>
 <option value="32">/32 — 255.255.255.255</option></optgroup></select>
 <p class="lab-help">Use the prefix shown by Windows or your network configuration. Don't assume /24 merely because it is common.</p>
-<button class="button" type="submit">Compare addresses <span aria-hidden="true">→</span></button>
+<label for="printer-prefix">Printer’s IPv4 prefix length (optional)</label><select id="printer-prefix"><option value="">Unknown — compare from PC only</option><option value="24">/24 — 255.255.255.0 (common home network)</option><optgroup label="Other subnet masks"><option value="1">/1 — 128.0.0.0</option>
+<option value="2">/2 — 192.0.0.0</option>
+<option value="3">/3 — 224.0.0.0</option>
+<option value="4">/4 — 240.0.0.0</option>
+<option value="5">/5 — 248.0.0.0</option>
+<option value="6">/6 — 252.0.0.0</option>
+<option value="7">/7 — 254.0.0.0</option>
+<option value="8">/8 — 255.0.0.0</option>
+<option value="9">/9 — 255.128.0.0</option>
+<option value="10">/10 — 255.192.0.0</option>
+<option value="11">/11 — 255.224.0.0</option>
+<option value="12">/12 — 255.240.0.0</option>
+<option value="13">/13 — 255.248.0.0</option>
+<option value="14">/14 — 255.252.0.0</option>
+<option value="15">/15 — 255.254.0.0</option>
+<option value="16">/16 — 255.255.0.0</option>
+<option value="17">/17 — 255.255.128.0</option>
+<option value="18">/18 — 255.255.192.0</option>
+<option value="19">/19 — 255.255.224.0</option>
+<option value="20">/20 — 255.255.240.0</option>
+<option value="21">/21 — 255.255.248.0</option>
+<option value="22">/22 — 255.255.252.0</option>
+<option value="23">/23 — 255.255.254.0</option>
+<option value="25">/25 — 255.255.255.128</option>
+<option value="26">/26 — 255.255.255.192</option>
+<option value="27">/27 — 255.255.255.224</option>
+<option value="28">/28 — 255.255.255.240</option>
+<option value="29">/29 — 255.255.255.248</option>
+<option value="30">/30 — 255.255.255.252</option>
+<option value="31">/31 — 255.255.255.254</option>
+<option value="32">/32 — 255.255.255.255</option></optgroup></select><p class="lab-help">Use the subnet mask on the printer’s own network report. Do not change a mask just to make this comparison agree.</p><button class="button" type="submit">Compare addresses <span aria-hidden="true">→</span></button>
 </form>
 <div id="lab-result" class="lab-result" aria-live="polite" role="status" hidden><strong id="lab-title"></strong><p id="lab-message"></p><p id="lab-networks" class="address-output"></p><button type="button" id="lab-export" class="button" hidden>Download diagnostic worksheet (no device IPs)</button></div>
-<div class="sample"><button type="button" id="same-sample">Try same-network example</button><button type="button" id="different-sample">Try different-network example</button></div>
+<div class="sample"><button type="button" id="same-sample">Try same-network example</button><button type="button" id="different-sample">Try different-network example</button><button type="button" id="asymmetric-sample">Try mismatched subnet masks</button></div>
 </div>
 <aside class="lab-card"><h2>What this test tells you</h2><ul class="info-list">
 <li><strong>Same network range:</strong> the two addresses fit inside the computer's subnet using the prefix supplied. They still might not communicate because of network isolation, firewalls, missing routes, device sleep or an incorrect printer port.</li>
 <li><strong>Different network ranges:</strong> direct same-subnet communication is not indicated. Routed networks can still communicate; on a typical home network, double-check guest Wi-Fi, routers, and old printer addresses.</li>
-<li><strong>It does not test reachability:</strong> this page cannot ping devices, see printer state, check spooler settings, or confirm working print protocols.</li>
+<li><strong>Different masks:</strong> each device uses its own mask to decide whether the other is on-link. One may treat the other as local while the other uses a gateway. This is a clue, not proof of failure; actual forwarding depends on routes and device configuration.</li><li><strong>It does not test reachability:</strong> this page cannot ping devices, see printer state, check spooler settings, or confirm working print protocols.</li>
 <li><strong>169.254 on a device.</strong> A link-local address is useful only on its own link. Seeing one alone does not establish why it was assigned. <a href="https://www.rfc-editor.org/rfc/rfc3927">IPv4 link-local specification</a>.</li>
 </ul><div class="lab-warning"><strong>Privacy &amp; safety</strong><p>Calculations happen inside your browser. No addresses are sent to Printer Resolve. Avoid publishing screenshots containing your address details or changing router security to “fix” a mismatch.</p></div></aside>
 </div>
@@ -93,7 +123,7 @@ body.nx-lab .lab-content .lab-card a{color:#a8dfff!important;text-decoration:und
 <article class="lab-card"><h2>When the last number misleads</h2>
 <p>A PC at <code>192.168.1.126</code> and a printer at <code>192.168.1.129</code> share their first three numbers. Enter both with <strong>/25</strong>. The computer falls in <code>192.168.1.0/25</code> and the printer address in <code>192.168.1.128/25</code>. With <strong>/24</strong> the same pair falls in a single range.</p>
 <p>Change the prefix in the calculator to reproduce both results. Use the actual mask from the active Windows adapter when checking your own devices. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting">Microsoft’s subnetting explanation</a>.</p></article>
-<article class="lab-card"><h2>When the addresses are identical</h2>
+<article class="lab-card"><h2>When subnet masks disagree</h2><p>Example: a Windows PC at <code>192.168.1.24/24</code> and printer at <code>192.168.1.188/25</code>. The PC calculates both addresses inside <code>192.168.1.0/24</code>, but the printer sees itself in <code>192.168.1.128/25</code> and the PC outside that range. In a typical IPv4 configuration the PC would try local delivery while the printer might need a route through its gateway to reply.</p><p>Choose “Try mismatched subnet masks” to reproduce the arithmetic. Verify both masks and the configured gateways or ask your network administrator to review the intended addressing plan. Do not disable security or change addressing on a managed network without approval. A successful test of the actual print protocol is still needed.</p></article><article class="lab-card"><h2>When the addresses are identical</h2>
 <p>A PC and a separate printer should have different IPv4 addresses on the same link. If the two entries match, first check you copied the printer’s IPv4 address, rather than its gateway or the PC’s entry twice. Two current device records with the same address warrant checking for an address conflict.</p>
 <p>On a managed network, give the administrator the device names and time observed. <a href="https://www.rfc-editor.org/rfc/rfc5227">How IPv4 address conflict detection works</a>.</p></article>
 </div>
@@ -175,7 +205,9 @@ form.addEventListener("submit",event=>{
  const pc=parseIP(document.getElementById("computer-ip").value);
  const printer=parseIP(document.getElementById("printer-ip").value);
  const prefix=Number(document.getElementById("prefix").value);
- if(!pc || !printer || !Number.isInteger(prefix) || prefix<1 || prefix>32){
+ const printerPrefixValue=document.getElementById("printer-prefix").value;
+ const printerPrefix=printerPrefixValue===""?null:Number(printerPrefixValue);
+ if(!pc || !printer || !Number.isInteger(prefix) || prefix<1 || prefix>32 || (printerPrefix!==null && (!Number.isInteger(printerPrefix) || printerPrefix<1 || printerPrefix>32))){
   show("Check your input","Use each device’s current IPv4 address, written without leading zeros, and the active PC adapter’s prefix. Loopback, multicast and reserved ranges beginning at 224 or above cannot identify these two devices.","","error");
   return;
  }
@@ -184,7 +216,12 @@ form.addEventListener("submit",event=>{
  const pcNetwork=computerAddress-computerAddress%blockSize;
  const printerNetwork=printerAddress-printerAddress%blockSize;
  const same=pcNetwork===printerNetwork;
- const ranges="With /"+prefix+" from the PC: computer "+ipText(pcNetwork)+"/"+prefix+" · printer address "+ipText(printerNetwork)+"/"+prefix;
+ let ranges="With /"+prefix+" from the PC: computer "+ipText(pcNetwork)+"/"+prefix+" · printer address "+ipText(printerNetwork)+"/"+prefix;
+ const pBlock=printerPrefix===null?null:2**(32-printerPrefix);
+ const pNet=pBlock===null?null:printerAddress-printerAddress%pBlock;
+ const pcAtP=pBlock===null?null:computerAddress-computerAddress%pBlock;
+ const reverse=pNet===null?null:pNet===pcAtP;
+ if(pNet!==null)ranges+=" | With /"+printerPrefix+" from the printer: printer "+ipText(pNet)+"/"+printerPrefix+" · PC address "+ipText(pcAtP)+"/"+printerPrefix;
  if(computerAddress===printerAddress){
   show("The two addresses are identical","Recheck the two device records. Use the printer’s own IPv4 entry and the active computer adapter. If two separate devices on the same link really have this address, investigate an address conflict.",ranges,"check");
   return;
@@ -196,10 +233,16 @@ form.addEventListener("submit",event=>{
   show("Check the link-local address",message,ranges,"check");
   return;
  }
- // Only the PC mask is known. A remote printer may use a different prefix.
+ // Check each known device mask; without the printer mask the PC view is only a clue.
  const isEndpoint=address=>address===pcNetwork || address===pcNetwork+blockSize-1;
- if(prefix<=30 && (isEndpoint(computerAddress) || (same && isEndpoint(printerAddress)))){
-  show("Recheck the address and subnet mask","An entry equals the network or broadcast address of the PC’s subnet. Check the actual device IPv4 entry and mask on each device before testing a printer port.",ranges,"check");
+ const pcInvalid=prefix<=30 && isEndpoint(computerAddress);
+ const printerInvalid=printerPrefix===null ? (prefix<=30 && same && isEndpoint(printerAddress)) : (printerPrefix<=30 && (printerAddress===pNet || printerAddress===pNet+pBlock-1));
+ if(pcInvalid || printerInvalid){
+  show("Recheck the address and subnet mask","An entry equals the network or broadcast address in a supplied subnet. Check the actual device IPv4 entry and mask on each device before testing a printer port.",ranges,"check");
+  return;
+ }
+ if(reverse!==null && same!==reverse){
+  show("Different on-link decisions","One device calculates the other as on-link; the other calculates it as outside its subnet. Confirm both subnet masks and routes with the network administrator. A mismatched mask may affect replies, but this calculation alone does not prove a fault.",ranges,"check");
   return;
  }
  if(same){
@@ -215,6 +258,6 @@ document.getElementById("lab-export").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
  const link=document.createElement("a");link.href=url;link.download="printer-network-worksheet.txt";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-document.getElementById("same-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.1.88"));document.getElementById("different-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.2.88"));function sample(pc,printer){document.getElementById("computer-ip").value=pc;document.getElementById("printer-ip").value=printer;document.getElementById("prefix").value="24";form.requestSubmit()}
+document.getElementById("same-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.1.88"));document.getElementById("different-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.2.88"));document.getElementById("asymmetric-sample").addEventListener("click",()=>sample("192.168.1.24","192.168.1.188","25"));function sample(pc,printer,printerMask=""){document.getElementById("computer-ip").value=pc;document.getElementById("printer-ip").value=printer;document.getElementById("prefix").value="24";document.getElementById("printer-prefix").value=printerMask;form.requestSubmit()}
 })();
 </script></body></html>
